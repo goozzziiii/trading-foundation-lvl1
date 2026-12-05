@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 01 • Trading Foundation — Pure Chart Trader</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            terminal: {
+              bg: '#060606',
+              card: '#0D0D0D',
+              border: '#1F1F1F',
+              hover: '#161616'
+            },
+            amberbrand: {
+              DEFAULT: '#F59E0B',
+              light: '#FBBF24',
+              dark: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-grid-terminal {
+      background-color: #060606;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+  </style>
+</head>
+<body class="bg-grid-terminal text-zinc-200 antialiased selection:bg-amberbrand selection:text-black min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#060606]/90 backdrop-blur-md border-b border-terminal-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-2.5 h-2.5 bg-amberbrand inline-block transition-transform duration-300 group-hover:scale-125"></span>
+        <span class="font-mono text-sm sm:text-base font-extrabold tracking-widest text-white uppercase">
+          PURE CHART TRADER
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-400">
+        <a href="#silabus-mingguan" class="hover:text-white transition">Silabus Week 1–6</a>
+        <a href="#recording-zoom" class="hover:text-white transition">Recording Zoom</a>
+        <a href="#materi-ppt" class="hover:text-white transition">Slide PPT</a>
+        <a href="#pdf-buku" class="hover:text-white transition">PDF Buku</a>
+        <a href="#tugas-akhir" class="hover:text-amberbrand transition">Tugas Akhir</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 bg-terminal-card border border-terminal-border font-mono text-[11px] font-bold text-amberbrand">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          BATCH 01 • AKTIF
+        </span>
+        <a href="https://wa.me/6289525084045?text=Halo%20Mentor%20Pure%20Chart%20Trader%2C%20saya%20peserta%20Level%2001%20Trading%20Foundation%20ingin%20bertanya." target="_blank" rel="noopener" class="bg-terminal-card hover:bg-terminal-hover border border-terminal-border text-white px-4 py-2 text-xs font-bold transition">
+          Komunitas WA
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative border-b border-terminal-border py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- Kolom Kiri -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-terminal-card border border-terminal-border font-mono text-[11px] font-bold tracking-widest text-amberbrand uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-amberbrand"></span>
+          LEVEL 01 • FONDASI • MULAI 12 DESEMBER 2026
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.15] tracking-tight">
+          Trading Foundation:<br/>
+          <span class="text-zinc-400">Membaca Harga Secara Objektif.</span>
+        </h1>
+
+        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-2xl">
+          Membangun kemampuan analisis teknikal dari nol agar peserta mampu membaca tren, mengidentifikasi area penting, memahami perilaku harga, serta menyusun trading plan dengan manajemen risiko yang terukur.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm text-zinc-300">
+          <div class="flex items-start gap-2.5 bg-terminal-card/80 border border-terminal-border p-3.5">
+            <span class="font-mono text-amberbrand font-bold">→</span>
+            <span>6 Minggu Pembelajaran Terstruktur (Core & Supporting Modules)</span>
+          </div>
+          <div class="flex items-start gap-2.5 bg-terminal-card/80 border border-terminal-border p-3.5">
+            <span class="font-mono text-amberbrand font-bold">→</span>
+            <span>Studi Kasus Utama Saham IDX + Universal Financial Markets</span>
+          </div>
+          <div class="flex items-start gap-2.5 bg-terminal-card/80 border border-terminal-border p-3.5">
+            <span class="font-mono text-amberbrand font-bold">→</span>
+            <span>Live Zoom Interaktif, Rekaman Akses Ulang & Free 1-on-1 Session</span>
+          </div>
+          <div class="flex items-start gap-2.5 bg-terminal-card/80 border border-terminal-border p-3.5">
+            <span class="font-mono text-amberbrand font-bold">→</span>
+            <span>Certificate of Completion + Alumni Privilege Diskon Level Lanjutan</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#silabus-mingguan" class="bg-amberbrand hover:bg-amberbrand-light text-black font-mono font-extrabold px-5 py-3 text-xs tracking-wider uppercase transition">
+            LIHAT SILABUS WEEK 1–6 ↓
+          </a>
+          <a href="#tugas-akhir" class="bg-terminal-card hover:bg-terminal-hover border border-terminal-border text-white font-mono font-bold px-5 py-3 text-xs tracking-wider uppercase transition">
+            🔒 PORTAL TUGAS AKHIR
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan -->
+      <div class="lg:col-span-5">
+        <div class="bg-terminal-card border border-terminal-border p-6 sm:p-7 space-y-5 relative">
+          <div class="flex items-center justify-between border-b border-terminal-border pb-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-amberbrand font-bold">ROADMAP KELAS • BATCH 01</p>
+              <h2 class="text-lg font-extrabold text-white mt-1">Alur Belajar Peserta</h2>
+            </div>
+            <span class="px-2.5 py-1 bg-amberbrand/10 border border-amberbrand/30 text-amberbrand font-mono text-[11px] font-bold">
+              20 SLOT
+            </span>
+          </div>
+
+          <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-extrabold text-black bg-amberbrand px-2 py-0.5 shrink-0 mt-0.5">01</span>
+              <div>
+                <strong class="text-white block">Ikuti Kurikulum Week 01 – 06</strong>
+                <span class="text-zinc-400 text-xs">4 Modul Core (Struktur & Price Action) + 2 Modul Supporting (Indikator & Risk).</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-extrabold text-black bg-amberbrand px-2 py-0.5 shrink-0 mt-0.5">02</span>
+              <div>
+                <strong class="text-white block">Akses Rekaman Zoom, PPT & PDF Buku</strong>
+                <span class="text-zinc-400 text-xs">Otomatis diperbarui setiap pekan setelah sesi live berlangsung.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-extrabold text-black bg-amberbrand px-2 py-0.5 shrink-0 mt-0.5">03</span>
+              <div>
+                <strong class="text-white block">Buka Kunci Tugas Akhir</strong>
+                <span class="text-zinc-400 text-xs">Syarat kelulusan untuk memperoleh Certificate of Completion & sesi 1-on-1.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="pt-3 border-t border-terminal-border flex items-center justify-between text-xs">
+            <div>
+              <span class="text-zinc-500 line-through font-mono">Rp 349.000</span>
+              <span class="text-white font-extrabold font-mono text-base ml-2">Rp 299.000</span>
+            </div>
+            <span class="font-mono text-[11px] text-amberbrand">Dibuka 2x / tahun</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
+
+    <!-- 1. SILABUS WEEK 01 - 06 -->
+    <section id="silabus-mingguan">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberbrand">CURRICULUM BREAKDOWN</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Rincian Silabus & Modul (Week 01 – 06)</h2>
+        </div>
+        <span class="font-mono text-xs text-zinc-500">4 CORE MODULES • 2 SUPPORTING MODULES</span>
+      </div>
+
+      <div id="syllabus-grid" class="grid md:grid-cols-2 gap-6">
+        <!-- Diisi otomatis dari data kurikulum Week 1-6 -->
+      </div>
+    </section>
+
+    <!-- 2. TUGAS AKHIR TERKUNCI -->
+    <section id="tugas-akhir" class="pt-8 border-t border-terminal-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberbrand">SYARAT KELULUSAN & SERTIFIKAT</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Tugas Akhir & Evaluasi Trading Plan</h2>
+        </div>
+        <span class="font-mono text-xs text-zinc-500">RESTRICTED ACCESS • MENTOR KEY REQUIRED</span>
+      </div>
+
+      <div id="tugas-akhir-wrapper" class="grid md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- 3. HASIL RECORDING ZOOM -->
+    <section id="recording-zoom" class="pt-8 border-t border-terminal-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberbrand">LIVE ZOOM ARCHIVE</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Rekaman Sesi Pembelajaran</h2>
+        </div>
+        <span class="font-mono text-xs text-zinc-500">Otomatis dari Repository Kelas</span>
+      </div>
+
+      <div id="auto-recording-grid" class="grid md:grid-cols-3 gap-5">
+        <p class="text-sm text-zinc-500 col-span-full font-mono">Memuat daftar rekaman Zoom...</p>
+      </div>
+    </section>
+
+    <!-- 4. SLIDE PRESENTASI (PPT / PPTX) -->
+    <section id="materi-ppt" class="pt-8 border-t border-terminal-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberbrand">SLIDE PRESENTASI</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Materi Slide Presentasi (PPT)</h2>
+        </div>
+        <span class="font-mono text-xs text-zinc-500">File .PPT / .PPTX dari Arsip Kelas</span>
+      </div>
+
+      <div id="auto-ppt-grid" class="grid md:grid-cols-3 gap-5">
+        <p class="text-sm text-zinc-500 col-span-full font-mono">Memuat daftar slide PPT...</p>
+      </div>
+    </section>
+
+    <!-- 5. PDF BUKU & MODUL BACAAN -->
+    <section id="pdf-buku" class="pt-8 border-t border-terminal-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberbrand">PDF VAULT & HANDBOOK</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">PDF Buku & Panduan Chart</h2>
+        </div>
+        <span class="font-mono text-xs text-zinc-500">Klik untuk membaca atau mengunduh PDF</span>
+      </div>
+
+      <div id="auto-pdf-grid" class="grid md:grid-cols-3 gap-5">
+        <p class="text-sm text-zinc-500 col-span-full font-mono">Memuat daftar PDF buku...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#040404] text-zinc-400 py-10 border-t border-terminal-border mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 bg-amberbrand inline-block"></span>
+          <h3 class="text-white font-mono font-extrabold text-sm tracking-widest uppercase">PURE CHART TRADER</h3>
+        </div>
+        <p class="text-xs text-zinc-500 mt-1.5">Level 01: Trading Foundation • Technical & Market Structure Bootcamp.</p>
+      </div>
+      <div class="font-mono text-xs text-zinc-400">
+        Support Mentor: <a href="https://wa.me/6289525084045" target="_blank" rel="noopener" class="text-amberbrand font-bold hover:underline">0895-2508-4045</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL KUNCI TUGAS AKHIR -->
+  <div id="key-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-terminal-card border border-terminal-border max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+      <button type="button" onclick="closeKeyModal()" class="absolute top-4 right-4 text-zinc-500 hover:text-white font-mono text-sm p-1 cursor-pointer">
+        [ESC]
+      </button>
+      <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-amberbrand">VERIFIKASI KELULUSAN</span>
+      <h3 id="modal-tugas-title" class="text-xl font-extrabold text-white mt-1">🔒 Buka Akses Tugas Akhir</h3>
+      <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+        Masukkan kata kunci akses yang dibagikan mentor pada sesi akhir untuk membuka formulir/panduan Tugas Akhir.
+      </p>
+
+      <div class="mt-5 space-y-3">
+        <div>
+          <label class="block font-mono text-[11px] font-bold text-zinc-300 uppercase mb-1.5">Access Key</label>
+          <input type="password" id="access-key" placeholder="Masukkan kata kunci..." onkeydown="if(event.key==='Enter') verifyKey()" class="w-full px-3.5 py-2.5 bg-black border border-terminal-border text-white font-mono text-sm focus:outline-none focus:border-amberbrand" />
+        </div>
+        <p id="key-error" class="hidden font-mono text-xs font-semibold text-rose-500">
+          [ACCESS DENIED] Kata kunci salah. Hubungi mentor jika sudah menyelesaikan semua modul.
+        </p>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeKeyModal()" class="w-1/3 py-2.5 border border-terminal-border text-zinc-300 font-mono font-bold text-xs hover:bg-terminal-hover cursor-pointer">
+            BATAL
+          </button>
+          <button type="button" onclick="verifyKey()" class="w-2/3 py-2.5 bg-amberbrand hover:bg-amberbrand-light text-black font-mono font-extrabold text-xs uppercase transition cursor-pointer">
+            BUKA LINK TUGAS →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // GANTI DENGAN USERNAME & NAMA REPO GITHUB BOOTCAMP KAMU
+    const REPO_OWNER = "goozzziiii";
+    const REPO_NAME = "trading-foundation-lvl1";
+
+    // DATA KURIKULUM WEEK 01 - 06
+    const SYLLABUS_WEEKS = [
+      {
+        week: "WEEK 01",
+        title: "Market Fundamentals",
+        subtitle: "Understanding the Market & Market Trend",
+        type: "CORE",
+        topics: [
+          "Pengenalan financial market: Forex, Gold, Indices, dan Stocks.",
+          "Cara kerja candlestick chart dan price movement.",
+          "Bullish, Bearish, dan Sideways Market.",
+          "Cara menentukan market trend: Higher High (HH), Higher Low (HL), Lower High (LH), dan Lower Low (LL).",
+          "Pengenalan timeframe dan fungsi masing-masing."
+        ],
+        target: "Peserta mampu mengidentifikasi kondisi market dan menentukan arah tren secara objektif."
+      },
+      {
+        week: "WEEK 02",
+        title: "Support & Resistance",
+        subtitle: "Key Levels & Price Reaction",
+        type: "CORE",
+        topics: [
+          "Konsep Support dan Resistance.",
+          "Identifikasi swing high dan swing low.",
+          "Horizontal Support & Resistance.",
+          "Supply & Demand (pengenalan dasar).",
+          "Identifikasi area rejection dan breakout.",
+          "Cara menggambar level yang relevan, bukan memenuhi chart dengan garis."
+        ],
+        target: "Peserta mampu menentukan area potensial tempat harga bereaksi."
+      },
+      {
+        week: "WEEK 03",
+        title: "Price Action",
+        subtitle: "Candlestick Anatomy & Price Behavior",
+        type: "CORE",
+        topics: [
+          "Anatomi candlestick: Open, High, Low, dan Close.",
+          "Body, wick, dan candle range.",
+          "Bullish dan bearish engulfing.",
+          "Pin bar, rejection candle, dan momentum candle.",
+          "Breakout, pullback, dan retest.",
+          "Membaca reaksi harga di Support & Resistance."
+        ],
+        target: "Peserta mampu membaca informasi yang disampaikan oleh pergerakan candle, bukan sekadar menghafal pola."
+      },
+      {
+        week: "WEEK 04",
+        title: "Multi-Timeframe Analysis",
+        subtitle: "Top-Down Analysis & Market Mapping",
+        type: "CORE",
+        topics: [
+          "Perbedaan Higher Timeframe dan Lower Timeframe.",
+          "Fungsi timeframe Daily, H4, H1, dan M15.",
+          "Menentukan arah tren dari timeframe besar.",
+          "Identifikasi key levels pada HTF.",
+          "Sinkronisasi tren antar-timeframe.",
+          "Pengenalan konsep top-down analysis."
+        ],
+        target: "Peserta mampu membangun analisis dari timeframe besar menuju timeframe eksekusi."
+      },
+      {
+        week: "WEEK 05",
+        title: "Technical Indicators",
+        subtitle: "RSI, Moving Average & Volume",
+        type: "SUPPORTING",
+        topics: [
+          "Pengenalan indikator teknikal dan fungsinya.",
+          "Relative Strength Index (RSI): Overbought, Oversold, dan RSI Divergence (pengenalan).",
+          "Moving Average (MA 20, 50, dan 200).",
+          "Volume sebagai konfirmasi aktivitas market.",
+          "Keterbatasan indikator dan risiko false signal."
+        ],
+        target: "Peserta mampu menggunakan indikator sebagai alat konfirmasi, bukan sebagai satu-satunya alasan melakukan transaksi."
+      },
+      {
+        week: "WEEK 06",
+        title: "Trading & Risk Management",
+        subtitle: "Position Sizing, Risk-to-Reward & Trading Plan",
+        type: "SUPPORTING",
+        topics: [
+          "Konsep risk per trade.",
+          "Perhitungan lot size dan position sizing.",
+          "Stop Loss dan Take Profit.",
+          "Risk-to-Reward Ratio.",
+          "Pengenalan expectancy dan win rate.",
+          "Trading journal dan evaluasi performa.",
+          "Penyusunan trading plan sederhana."
+        ],
+        target: "Peserta mampu membuat rencana transaksi dengan risiko yang sudah dihitung sebelum entry."
+      }
+    ];
+
+    // DAFTAR LINK TUGAS AKHIR TERKUNCI
+    const TUGAS_AKHIR_LIST = [
+      {
+        id: "tugas-1",
+        badge: "FINAL PROJECT • MINGGU 06",
+        title: "Tugas Akhir: Penyusunan Trading Plan & Market Structure",
+        desc: "Analisis top-down multi-timeframe (IDX / XAUUSD), pemetaan key levels, serta perhitungan position sizing & risk-to-reward untuk syarat Certificate of Completion.",
+        key: "foundation2026",
+        targetUrl: "tugas-akhir.html"
+      },
+      {
+        id: "tugas-2",
+        badge: "PRIVILEGE SESSION",
+        title: "Booking Jadwal Free 1-on-1 Review Session",
+        desc: "Tautan eksklusif penjadwalan sesi evaluasi privat 1-on-1 bersama mentor setelah mengumpulkan Tugas Akhir.",
+        key: "alumni1on1",
+        targetUrl: "https://wa.me/6289525084045?text=Halo%20Mentor%2C%20saya%20sudah%20menyelesaikan%20Tugas%20Akhir%20Level%2001%20dan%20ingin%20booking%20sesi%201-on-1."
+      }
+    ];
+
+    let activeTask = null;
+
+    function formatTitle(slug) {
+      return slug
+        .replace(/^\d+[-_]/, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    // Render Kartu Silabus Week 01 - 06
+    function renderSyllabus() {
+      const grid = document.getElementById("syllabus-grid");
+      grid.innerHTML = SYLLABUS_WEEKS.map(item => {
+        const badgeStyle = item.type === "CORE"
+          ? "border-amberbrand/40 text-amberbrand bg-amberbrand/5"
+          : "border-zinc-700 text-zinc-400 bg-zinc-900";
+
+        return `
+          <div class="bg-terminal-card border border-terminal-border p-6 sm:p-7 flex flex-col justify-between hover:border-zinc-700 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-amberbrand tracking-wide">
+                  ${item.week} — ${item.title}
+                </span>
+                <span class="px-2.5 py-0.5 border font-mono text-[10px] font-bold tracking-wider uppercase ${badgeStyle}">
+                  ${item.type}
+                </span>
+              </div>
+
+              <h3 class="text-base sm:text-lg font-extrabold text-white mt-2.5">
+                ${item.subtitle}
+              </h3>
+
+              <ul class="mt-4 space-y-2 text-xs sm:text-[13px] text-zinc-300">
+                ${item.topics.map(t => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-zinc-500 mt-0.5">•</span>
+                    <span class="leading-relaxed">${t}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-terminal-border text-xs leading-relaxed text-zinc-400">
+              <strong class="text-white font-bold">Target:</strong> ${item.target}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Render Kartu Tugas Akhir Terkunci
+    function renderTugasAkhir() {
+      const wrapper = document.getElementById("tugas-akhir-wrapper");
+      wrapper.innerHTML = TUGAS_AKHIR_LIST.map(item => `
+        <div class="bg-terminal-card border border-amberbrand/40 p-6 sm:p-7 flex flex-col justify-between relative group hover:border-amberbrand transition">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 bg-amberbrand/10 border border-amberbrand/30 text-amberbrand font-mono text-[11px] font-bold uppercase">
+                ${item.badge}
+              </span>
+              <span class="font-mono text-xs text-amberbrand font-bold">🔒 LOCKED</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mt-4">${item.title}</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm mt-2 leading-relaxed">
+              ${item.desc}
+            </p>
+          </div>
+          <button type="button" onclick="openKeyModal('${item.id}')" class="mt-6 w-full py-3.5 bg-amberbrand hover:bg-amberbrand-light text-black font-mono text-xs font-extrabold uppercase tracking-wider transition cursor-pointer">
+            🔒 MASUKKAN KUNCI & BUKA LINK →
+          </button>
+        </div>
+      `).join("");
+    }
+
+    // Memuat otomatis Recording, PPT, dan PDF Buku dari GitHub Repository
+    async function loadBootcampMaterials() {
+      const recGrid = document.getElementById("auto-recording-grid");
+      const pptGrid = document.getElementById("auto-ppt-grid");
+      const pdfGrid = document.getElementById("auto-pdf-grid");
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/`);
+        if (!res.ok) throw new Error("Repo tidak ditemukan atau private");
+        const files = await res.json();
+
+        const recordings = [];
+        const ppts = [];
+        const pdfs = [];
+
+        files.forEach(file => {
+          if (file.type !== "file") return;
+          const lower = file.name.toLowerCase();
+
+          if (lower.startsWith("rekaman-") || lower.startsWith("recording-") || lower.endsWith(".mp4")) {
+            recordings.push(file);
+          } else if (lower.endsWith(".ppt") || lower.endsWith(".pptx")) {
+            ppts.push(file);
+          } else if (lower.endsWith(".pdf")) {
+            pdfs.push(file);
+          }
+        });
+
+        // Render Recording
+        if (recordings.length === 0) {
+          recGrid.innerHTML = `<p class="text-xs font-mono text-zinc-500 col-span-full">Belum ada file rekaman diunggah (gunakan awalan file <strong>rekaman-</strong> atau <strong>recording-</strong>).</p>`;
+        } else {
+          recGrid.innerHTML = recordings.map((file, idx) => {
+            const cleanTitle = formatTitle(
+              file.name.replace(/^(rekaman-|recording-)/i, "").replace(/\.(html|mp4|txt)$/i, "")
+            );
+            return `
+              <a href="${file.name}" target="_blank" class="bg-terminal-card border border-terminal-border p-6 hover:border-amberbrand transition flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-amberbrand">SESSION ${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-bold">ZOOM REC</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-white mt-3 group-hover:text-amberbrand transition">${cleanTitle}</h3>
+                  <p class="text-xs text-zinc-400 mt-1.5">Putar ulang rekaman sesi Live Zoom & pembahasan chart.</p>
+                </div>
+                <span class="mt-5 inline-flex items-center font-mono text-xs font-bold text-amberbrand">TONTON REKAMAN →</span>
+              </a>
+            `;
+          }).join("");
+        }
+
+        // Render PPT
+        if (ppts.length === 0) {
+          pptGrid.innerHTML = `<p class="text-xs font-mono text-zinc-500 col-span-full">Belum ada file presentasi (.ppt / .pptx) diunggah ke repository.</p>`;
+        } else {
+          pptGrid.innerHTML = ppts.map((file, idx) => {
+            const ext = file.name.split('.').pop().toUpperCase();
+            const cleanTitle = formatTitle(file.name.replace(/\.(ppt|pptx)$/i, ""));
+            return `
+              <a href="${file.name}" target="_blank" class="bg-terminal-card border border-terminal-border p-6 hover:border-amberbrand transition flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-zinc-400">SLIDE ${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2 py-0.5 bg-amberbrand/10 text-amberbrand font-mono text-[10px] font-bold">${ext}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-white mt-3 group-hover:text-amberbrand transition">${cleanTitle}</h3>
+                  <p class="text-xs text-zinc-400 mt-1.5">Slide materi presentasi kelas Trading Foundation.</p>
+                </div>
+                <span class="mt-5 inline-flex items-center font-mono text-xs font-bold text-white group-hover:text-amberbrand transition">UNDUH SLIDE PPT →</span>
+              </a>
+            `;
+          }).join("");
+        }
+
+        // Render PDF Buku
+        if (pdfs.length === 0) {
+          pdfGrid.innerHTML = `<p class="text-xs font-mono text-zinc-500 col-span-full">Belum ada file PDF buku atau modul bacaan diunggah ke repository.</p>`;
+        } else {
+          pdfGrid.innerHTML = pdfs.map((file, idx) => {
+            const cleanTitle = formatTitle(file.name.replace(/\.pdf$/i, ""));
+            return `
+              <a href="${file.name}" target="_blank" class="bg-terminal-card border border-terminal-border p-6 hover:border-amberbrand transition flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-zinc-400">HANDBOOK ${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2 py-0.5 bg-zinc-800 text-zinc-300 font-mono text-[10px] font-bold">PDF BOOK</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-white mt-3 group-hover:text-amberbrand transition">${cleanTitle}</h3>
+                  <p class="text-xs text-zinc-400 mt-1.5">Buku panduan & referensi tertulis struktur pasar.</p>
+                </div>
+                <span class="mt-5 inline-flex items-center font-mono text-xs font-bold text-white group-hover:text-amberbrand transition">BUKA PDF BUKU →</span>
+              </a>
+            `;
+          }).join("");
+        }
+
+      } catch (err) {
+        const errMsg = `<p class="text-xs font-mono text-rose-500 col-span-full">Gagal memuat data dari GitHub. Pastikan repository bersifat Public & nama repo sudah benar.</p>`;
+        recGrid.innerHTML = errMsg;
+        pptGrid.innerHTML = errMsg;
+        pdfGrid.innerHTML = errMsg;
+      }
+    }
+
+    function openKeyModal(taskId) {
+      activeTask = TUGAS_AKHIR_LIST.find(t => t.id === taskId);
+      if (!activeTask) return;
+
+      document.getElementById("modal-tugas-title").textContent = `🔒 ${activeTask.title}`;
+      const modal = document.getElementById("key-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("key-error").classList.add("hidden");
+      const inp = document.getElementById("access-key");
+      inp.value = "";
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    function closeKeyModal() {
+      const modal = document.getElementById("key-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function verifyKey() {
+      const val = document.getElementById("access-key").value.trim();
+      if (activeTask && val === activeTask.key) {
+        window.open(activeTask.targetUrl, "_blank");
+        closeKeyModal();
+      } else {
+        document.getElementById("key-error").classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSyllabus();
+      renderTugasAkhir();
+      loadBootcampMaterials();
+    });
+  </script>
+</body>
+</html>
