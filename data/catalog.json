@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "brand": "Pure Chart Trader",
+    "title": "Trading Foundation",
+    "level": "Level 01",
+    "description": "Membangun kemampuan analisis teknikal dari nol agar peserta mampu membaca tren, mengidentifikasi area penting, memahami perilaku harga, serta menyusun trading plan dengan manajemen risiko yang terukur.",
+    "adminWhatsApp": "6281299814499",
+    "bookingMinutes": 45
+  },
+  "activeBatch": "batch-01",
+  "batches": [
+    {
+      "id": "batch-01",
+      "name": "Batch 01",
+      "status": "active",
+      "startDate": "2026-12-12",
+      "announcement": "",
+      "sessions": [
+        {
+          "week": 1,
+          "date": "2026-12-12",
+          "status": "completed"
+        },
+        {
+          "week": 2,
+          "date": "",
+          "status": "upcoming"
+        },
+        {
+          "week": 3,
+          "date": "",
+          "status": "upcoming"
+        },
+        {
+          "week": 4,
+          "date": "",
+          "status": "upcoming"
+        },
+        {
+          "week": 5,
+          "date": "",
+          "status": "upcoming"
+        },
+        {
+          "week": 6,
+          "date": "",
+          "status": "upcoming"
+        }
+      ],
+      "assignment": {
+        "status": "pending",
+        "title": "Penyusunan Trading Plan & Market Structure",
+        "description": "Analisis top-down multi-timeframe (IDX / XAUUSD), pemetaan key levels, serta perhitungan position sizing & risk-to-reward untuk syarat Certificate of Completion.",
+        "url": ""
+      }
+    }
+  ],
+  "weeks": [
+    {
+      "id": 1,
+      "title": "Market Fundamentals",
+      "subtitle": "Understanding the Market & Market Trend",
+      "type": "core",
+      "topics": [
+        "Pengenalan financial market: Forex, Gold, Indices, dan Stocks.",
+        "Cara kerja candlestick chart dan price movement.",
+        "Bullish, Bearish, dan Sideways Market.",
+        "Cara menentukan market trend: Higher High (HH), Higher Low (HL), Lower High (LH), dan Lower Low (LL).",
+        "Pengenalan timeframe dan fungsi masing-masing."
+      ],
+      "target": "Peserta mampu mengidentifikasi kondisi market dan menentukan arah tren secara objektif."
+    },
+    {
+      "id": 2,
+      "title": "Support & Resistance",
+      "subtitle": "Key Levels & Price Reaction",
+      "type": "core",
+      "topics": [
+        "Konsep Support dan Resistance.",
+        "Identifikasi swing high dan swing low.",
+        "Horizontal Support & Resistance.",
+        "Supply & Demand (pengenalan dasar).",
+        "Identifikasi area rejection dan breakout.",
+        "Cara menggambar level yang relevan, bukan memenuhi chart dengan garis."
+      ],
+      "target": "Peserta mampu menentukan area potensial tempat harga bereaksi."
+    },
+    {
+      "id": 3,
+      "title": "Price Action",
+      "subtitle": "Candlestick Anatomy & Price Behavior",
+      "type": "core",
+      "topics": [
+        "Anatomi candlestick: Open, High, Low, dan Close.",
+        "Body, wick, dan candle range.",
+        "Bullish dan bearish engulfing.",
+        "Pin bar, rejection candle, dan momentum candle.",
+        "Breakout, pullback, dan retest.",
+        "Membaca reaksi harga di Support & Resistance."
+      ],
+      "target": "Peserta mampu membaca informasi yang disampaikan oleh pergerakan candle, bukan sekadar menghafal pola."
+    },
+    {
+      "id": 4,
+      "title": "Multi-Timeframe Analysis",
+      "subtitle": "Top-Down Analysis & Market Mapping",
+      "type": "core",
+      "topics": [
+        "Perbedaan Higher Timeframe dan Lower Timeframe.",
+        "Fungsi timeframe Daily, H4, H1, dan M15.",
+        "Menentukan arah tren dari timeframe besar.",
+        "Identifikasi key levels pada HTF.",
+        "Sinkronisasi tren antar-timeframe.",
+        "Pengenalan konsep top-down analysis."
+      ],
+      "target": "Peserta mampu membangun analisis dari timeframe besar menuju timeframe eksekusi."
+    },
+    {
+      "id": 5,
+      "title": "Technical Indicators",
+      "subtitle": "RSI, Moving Average & Volume",
+      "type": "supporting",
+      "topics": [
+        "Pengenalan indikator teknikal dan fungsinya.",
+        "Relative Strength Index (RSI): Overbought, Oversold, dan RSI Divergence (pengenalan).",
+        "Moving Average (MA 20, 50, dan 200).",
+        "Volume sebagai konfirmasi aktivitas market.",
+        "Keterbatasan indikator dan risiko false signal."
+      ],
+      "target": "Peserta mampu menggunakan indikator sebagai alat konfirmasi, bukan sebagai satu-satunya alasan melakukan transaksi."
+    },
+    {
+      "id": 6,
+      "title": "Trading & Risk Management",
+      "subtitle": "Position Sizing, Risk-to-Reward & Trading Plan",
+      "type": "supporting",
+      "topics": [
+        "Konsep risk per trade.",
+        "Perhitungan lot size dan position sizing.",
+        "Stop Loss dan Take Profit.",
+        "Risk-to-Reward Ratio.",
+        "Pengenalan expectancy dan win rate.",
+        "Trading journal dan evaluasi performa.",
+        "Penyusunan trading plan sederhana."
+      ],
+      "target": "Peserta mampu membuat rencana transaksi dengan risiko yang sudah dihitung sebelum entry."
+    }
+  ],
+  "resources": [
+    {
+      "id": "w01-ppt-a",
+      "week": 1,
+      "type": "slides",
+      "title": "Market Fundamentals",
+      "url": "01-market-fundamental.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "w01-ppt-b",
+      "week": 1,
+      "type": "slides",
+      "title": "Market Structure Lab",
+      "url": "01-02-market-structure-lab.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "b01-w01-recording",
+      "week": 1,
+      "type": "recording",
+      "title": "Market Fundamentals",
+      "url": "rekaman-01-market-fundamentals.html",
+      "batch": "batch-01",
+      "published": true
+    }
+  ]
+}

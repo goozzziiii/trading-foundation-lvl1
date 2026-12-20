@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0e11"><title>Content Manager | Pure Chart Trader</title>
+<link rel="stylesheet" href="assets/styles.css"><script type="module" src="assets/admin.js"></script>
+</head><body>
+<header class="topbar"><div class="shell topbar-inner"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>PURE CHART TRADER</a><a class="btn small" href="./">Buka portal ↗</a></div></header>
+<main class="shell admin-main"><div class="admin-header"><div><p class="eyebrow">PORTAL MAINTENANCE</p><h1>Content Manager<span>.</span></h1><p class="muted">Ubah isi kelas melalui form; tidak perlu mengedit HTML.</p></div><span class="status neutral" id="draft-state">Memuat katalog…</span></div>
+<div id="admin-error" class="notice error" role="alert" hidden></div>
+<div class="notice" id="admin-info" role="status">Editor menyimpan draft di browser Anda. Website publik hanya berubah setelah Anda commit <b>data/catalog.json</b> ke GitHub. Tidak ada login, token, atau unggahan otomatis di editor ini.</div>
+<div class="admin-grid"><aside class="card admin-side"><h3>Publikasikan perubahan</h3><ol class="editor-steps"><li>Tambah atau ubah data di panel.</li><li>Jika file baru, upload file ke repo terlebih dahulu.</li><li>Validasi, lalu salin atau unduh katalog JSON.</li><li>Buka file katalog di GitHub, ganti isinya, commit.</li></ol><button class="btn primary" id="validate" disabled>Validasi katalog</button><button class="btn" id="copy" disabled>Salin JSON</button><button class="btn" id="download" disabled>Unduh catalog.json</button><a class="btn" id="edit-github" href="https://github.com/goozzziiii/trading-foundation-lvl1/edit/main/data/catalog.json" target="_blank" rel="noopener noreferrer">Edit katalog di GitHub ↗</a><a class="btn" href="https://github.com/goozzziiii/trading-foundation-lvl1/upload/main" target="_blank" rel="noopener noreferrer">Upload file ke GitHub ↗</a><div class="admin-actions"><button class="btn small" id="reset-draft" disabled>Reset draft</button></div><label>Import katalog JSON<input id="import-json" class="file-input" type="file" accept=".json,application/json"></label><p class="muted">Jangan memasukkan password, API key, data siswa, atau konten privat. Repository dan katalog bersifat publik.</p></aside>
+<section class="admin-panel"><div class="admin-tabs" role="tablist" aria-label="Editor kategori"><button class="btn" role="tab" aria-selected="true" data-tab="course">Pengaturan</button><button class="btn" role="tab" aria-selected="false" data-tab="batches">Batch & jadwal</button><button class="btn" role="tab" aria-selected="false" data-tab="resources">Materi</button><button class="btn" role="tab" aria-selected="false" data-tab="weeks">Kurikulum</button></div><div id="panel" role="tabpanel"><p class="muted">Memuat data…</p></div></section></div>
+</main><footer><div class="shell footer-inner"><span>PURE CHART TRADER</span><a href="https://github.com/goozzziiii/trading-foundation-lvl1/blob/main/README.md" target="_blank" rel="noopener noreferrer">Panduan maintenance ↗</a></div></footer>
+</body></html>
