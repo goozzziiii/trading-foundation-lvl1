@@ -153,7 +153,7 @@
       "week": 1,
       "type": "slides",
       "title": "Market Fundamentals",
-      "url": "01-market-fundamental.pptx",
+      "url": "materials/week-01/slides/01-market-fundamental.pptx",
       "batch": "all",
       "published": true
     },
@@ -162,7 +162,7 @@
       "week": 1,
       "type": "slides",
       "title": "Market Structure Lab",
-      "url": "01-02-market-structure-lab.pptx",
+      "url": "materials/week-01/slides/01-02-market-structure-lab.pptx",
       "batch": "all",
       "published": true
     },
@@ -173,6 +173,339 @@
       "title": "Market Fundamentals",
       "url": "rekaman-01-market-fundamentals.html",
       "batch": "batch-01",
+      "published": true
+    },
+    {
+      "id": "01-buku-memahami-market-trend",
+      "week": 1,
+      "type": "ebook",
+      "title": "Buku Memahami Market Trend",
+      "url": "materials/week-01/books/01-buku-memahami-market-trend.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "02-buku-support-and-resistance",
+      "week": 2,
+      "type": "ebook",
+      "title": "Buku Support and Resistance",
+      "url": "materials/week-02/books/02-buku-support-and-resistance.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "02-support-resistance",
+      "week": 2,
+      "type": "slides",
+      "title": "Support Resistance",
+      "url": "materials/week-02/slides/02-support-resistance.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "02b-key-level-lab",
+      "week": 2,
+      "type": "slides",
+      "title": "Key Level Lab",
+      "url": "materials/week-02/slides/02b-key-level-lab.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "03-buku-price-action",
+      "week": 3,
+      "type": "ebook",
+      "title": "Buku Price Action",
+      "url": "materials/week-03/books/03-buku-price-action.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "03a-price-action",
+      "week": 3,
+      "type": "slides",
+      "title": "Price Action",
+      "url": "materials/week-03/slides/03a-price-action.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "04-buku-multi-timeframe-analysis",
+      "week": 4,
+      "type": "ebook",
+      "title": "Buku Multi Timeframe Analysis",
+      "url": "materials/week-04/books/04-buku-multi-timeframe-analysis.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "04a-multi-timeframe-analysis",
+      "week": 4,
+      "type": "slides",
+      "title": "Multi Timeframe Analysis",
+      "url": "materials/week-04/slides/04a-multi-timeframe-analysis.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "05-buku-technical-indicators",
+      "week": 5,
+      "type": "ebook",
+      "title": "Buku Technical Indicators",
+      "url": "materials/week-05/books/05-buku-technical-indicators.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "06-buku-trading-and-risk-management",
+      "week": 6,
+      "type": "ebook",
+      "title": "Buku Trading and Risk Management",
+      "url": "materials/week-06/books/06-buku-trading-and-risk-management.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "cs-01-market-structure-cheat-sheet",
+      "week": 1,
+      "type": "ebook",
+      "title": "CS-01 • Market Structure Cheat Sheet",
+      "url": "materials/cheat-sheets/cs-01-market-structure-cheat-sheet.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "cs-02-support-and-resistance-cheat-sheet",
+      "week": 2,
+      "type": "ebook",
+      "title": "CS-02 • Support and Resistance Cheat Sheet",
+      "url": "materials/cheat-sheets/cs-02-support-and-resistance-cheat-sheet.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "cs-03-candlestick-and-price-action-cheat-sheet",
+      "week": 3,
+      "type": "ebook",
+      "title": "CS-03 • Candlestick and Price Action Cheat Sheet",
+      "url": "materials/cheat-sheets/cs-03-candlestick-and-price-action-cheat-sheet.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "cs-04-multi-timeframe-analysis-cheat-sheet",
+      "week": 4,
+      "type": "ebook",
+      "title": "CS-04 • Multi Timeframe Analysis Cheat Sheet",
+      "url": "materials/cheat-sheets/cs-04-multi-timeframe-analysis-cheat-sheet.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "cs-05-technical-indicators-cheat-sheet",
+      "week": 5,
+      "type": "ebook",
+      "title": "CS-05 • Technical Indicators Cheat Sheet",
+      "url": "materials/cheat-sheets/cs-05-technical-indicators-cheat-sheet.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "cs-06-risk-management-cheat-sheet",
+      "week": 6,
+      "type": "ebook",
+      "title": "CS-06 • Risk Management Cheat Sheet",
+      "url": "materials/cheat-sheets/cs-06-risk-management-cheat-sheet.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-01-trading-psychology-and-emotional-discipline",
+      "week": 6,
+      "type": "ebook",
+      "title": "SUP-01 • Trading Psychology and Emotional Discipline",
+      "url": "materials/supplementary-books/sup-01-trading-psychology-and-emotional-discipline.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-02-trading-mathematics-and-probability",
+      "week": 6,
+      "type": "ebook",
+      "title": "SUP-02 • Trading Mathematics and Probability",
+      "url": "materials/supplementary-books/sup-02-trading-mathematics-and-probability.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-03-understanding-market-liquidity-and-volatility",
+      "week": 1,
+      "type": "ebook",
+      "title": "SUP-03 • Understanding Market Liquidity and Volatility",
+      "url": "materials/supplementary-books/sup-03-understanding-market-liquidity-and-volatility.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-05-tradingview-complete-guide",
+      "week": 1,
+      "type": "ebook",
+      "title": "SUP-05 • TradingView Complete Guide",
+      "url": "materials/supplementary-books/sup-05-tradingview-complete-guide.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-06-order-types-spread-leverage-and-margin",
+      "week": 1,
+      "type": "ebook",
+      "title": "SUP-06 • Order Types Spread Leverage and Margin",
+      "url": "materials/supplementary-books/sup-06-order-types-spread-leverage-and-margin.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-07-common-trading-mistakes",
+      "week": 6,
+      "type": "ebook",
+      "title": "SUP-07 • Common Trading Mistakes",
+      "url": "materials/supplementary-books/sup-07-common-trading-mistakes.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-08-introduction-to-backtesting",
+      "week": 6,
+      "type": "ebook",
+      "title": "SUP-08 • Introduction to Backtesting",
+      "url": "materials/supplementary-books/sup-08-introduction-to-backtesting.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-09-understanding-trading-costs",
+      "week": 6,
+      "type": "ebook",
+      "title": "SUP-09 • Understanding Trading Costs",
+      "url": "materials/supplementary-books/sup-09-understanding-trading-costs.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "sup-10-building-your-first-trading-system",
+      "week": 6,
+      "type": "ebook",
+      "title": "SUP-10 • Building Your First Trading System",
+      "url": "materials/supplementary-books/sup-10-building-your-first-trading-system.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "tk-01-trading-journal",
+      "week": 6,
+      "type": "exercise",
+      "title": "TK-01 • Trading Journal",
+      "url": "materials/trading-toolkit/tk-01-trading-journal.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "tk-02-trading-plan-template",
+      "week": 6,
+      "type": "exercise",
+      "title": "TK-02 • Trading Plan Template",
+      "url": "materials/trading-toolkit/tk-02-trading-plan-template.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "tk-03-weekly-market-planner",
+      "week": 4,
+      "type": "exercise",
+      "title": "TK-03 • Weekly Market Planner",
+      "url": "materials/trading-toolkit/tk-03-weekly-market-planner.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "tk-04-backtesting-journal",
+      "week": 6,
+      "type": "exercise",
+      "title": "TK-04 • Backtesting Journal",
+      "url": "materials/trading-toolkit/tk-04-backtesting-journal.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "tk-05-30-day-trading-discipline",
+      "week": 6,
+      "type": "exercise",
+      "title": "TK-05 • 30 Day Trading Discipline",
+      "url": "materials/trading-toolkit/tk-05-30-day-trading-discipline.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "tk-06-monthly-performance-review",
+      "week": 6,
+      "type": "exercise",
+      "title": "TK-06 • Monthly Performance Review",
+      "url": "materials/trading-toolkit/tk-06-monthly-performance-review.pdf",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "03b-price-action-lab",
+      "week": 3,
+      "type": "slides",
+      "title": "Price Action Lab",
+      "url": "materials/week-03/slides/03b-price-action-lab.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "04b-multi-timeframe-lab",
+      "week": 4,
+      "type": "slides",
+      "title": "Multi Timeframe Lab",
+      "url": "materials/week-04/slides/04b-multi-timeframe-lab.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "05a-technical-indicators",
+      "week": 5,
+      "type": "slides",
+      "title": "Technical Indicators",
+      "url": "materials/week-05/slides/05a-technical-indicators.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "05b-indicator-lab",
+      "week": 5,
+      "type": "slides",
+      "title": "Indicator Lab",
+      "url": "materials/week-05/slides/05b-indicator-lab.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "06a-trading-and-risk-management",
+      "week": 6,
+      "type": "slides",
+      "title": "Trading and Risk Management",
+      "url": "materials/week-06/slides/06a-trading-and-risk-management.pptx",
+      "batch": "all",
+      "published": true
+    },
+    {
+      "id": "06b-trading-plan-lab",
+      "week": 6,
+      "type": "slides",
+      "title": "Trading Plan Lab",
+      "url": "materials/week-06/slides/06b-trading-plan-lab.pptx",
+      "batch": "all",
       "published": true
     }
   ]
