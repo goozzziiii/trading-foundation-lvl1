@@ -27,27 +27,57 @@ function renderBatch(id){
   renderWeeks();renderResources();renderAssignment();
 }
 function renderWeeks(){
-  const all=getResources(catalog,batch.id),weeks=catalog.weeks.slice().sort((a,b)=>a.id-b.id);
+  const weeks=catalog.weeks.slice().sort((a,b)=>a.id-b.id);
   set('module-count',weeks.filter(w=>w.type==='core').length+' CORE / '+weeks.filter(w=>w.type==='supporting').length+' SUPPORTING');
   $('weeks').replaceChildren(...weeks.map(w=>{
-    const sess=getSession(batch,w.id),count=all.filter(r=>r.week===w.id).length,card=element('article','week-card'),head=element('div','row spread');
+    const sess=getSession(batch,w.id),card=element('article','week-card'),head=element('div','row spread');
     head.append(element('span','week-id','WEEK '+two(w.id)),status(SESSION_STATUS[sess.status],sess.status));card.append(head,element('h3','',w.title),element('div','subtitle',w.subtitle),element('div','muted',w.type.toUpperCase()+' · '+formatDate(sess.date)));
     const details=element('details');details.append(element('summary','','Rincian silabus'));const ul=element('ul');for(const topic of w.topics)ul.append(element('li','',topic));details.append(ul,element('p','','Target: '+w.target));card.append(details);
-    const foot=element('div','row spread week-footer'),btn=element('button','link-btn',count?'Lihat '+count+' materi →':'Belum ada materi');btn.type='button';btn.disabled=!count;
-    btn.addEventListener('click',()=>{$('week-filter').value=String(w.id);$('search').value='';renderResources();document.getElementById('library-heading').scrollIntoView({block:'start'});});foot.append(btn);card.append(foot);return card;
+    return card;
   }));
 }
+const folders={
+  'cheat-sheets':'Essential Cheat Sheets','trading-toolkit':'Trading Toolkit',
+  'chart-exercises':'Chart Exercises','supplementary-books':'Supplementary Books',
+  assessments:'Assessments',encyclopedia:'Encyclopedia',extra:'Materi lainnya'
+};
+function category(r){
+  const parts=r.url.split('/');
+  return Object.keys(folders).find(key=>parts.includes(key)) ||
+    (parts.includes('books')?'ebook':parts.includes('slides')?'slides':
+      ['recording','slides','ebook'].includes(r.type)?r.type:'extra');
+}
+const weekly=r=>!Object.hasOwn(folders,category(r)) || /week-\d+\//.test(r.url);
+const displayTitle=r=>r.title.replace(/^(?:CS|SUP|TK|EX|AS|ENC|ENCY)-\d+[a-z]?[\s•:–—-]+/i,'');
+const series=r=>r.url.split('/').pop().match(/^(?:[a-z]+-)?\d+[a-z]?(?:-\d+)?/i)?.[0] || r.url;
 function materialCard(r){
   const a=element('a','resource-card');a.href=safeUrl(r.url);a.target='_blank';a.rel='noopener noreferrer';const head=element('div','row spread');
-  head.append(element('span','week-id muted','WEEK '+two(r.week)),element('span','status neutral',RESOURCE_TYPES[r.type]));a.append(head,element('h4','',r.title),element('span','muted',r.batch==='all'?'Materi semua batch':'Materi '+batch.name),element('span','action','Buka materi ↗'));return a;
+  if(weekly(r))head.append(element('span','week-id muted','WEEK '+two(r.week)));
+  head.append(element('span','status neutral',RESOURCE_TYPES[r.type]));a.append(head,element('h4','',displayTitle(r)),element('span','muted',r.batch==='all'?'Materi semua batch':'Materi '+batch.name),element('span','action','Buka materi ↗'));return a;
 }
 function renderResources(){
   if(!catalog||!batch)return;
-  const options={week:Number($('week-filter').value),query:$('search').value},rs=getResources(catalog,batch.id,options);
+  const week=Number($('week-filter').value),query=$('search').value.trim().toLowerCase();
+  const rs=getResources(catalog,batch.id).filter(r=>{
+    const w=weekly(r) && catalog.weeks.find(w=>w.id===r.week);
+    return (!week || w.id===week) && [displayTitle(r),folders[category(r)],RESOURCE_TYPES[r.type],
+      w && w.title,w && 'week '+two(r.week)].some(t=>t && t.toLowerCase().includes(query));
+  }).sort((a,b)=>series(a).localeCompare(series(b),'en',{numeric:true}));
   set('material-count',rs.length+' materi tersedia');
-  const types={recording:['recording'],slides:['slides'],ebook:['ebook'],extra:['exercise','other']};
-  for(const [key,list] of Object.entries(types)){
-    const items=rs.filter(r=>list.includes(r.type));set('count-'+key,'('+items.length+')');$('grid-'+key).replaceChildren(...(items.length?items.map(materialCard):[element('p','empty',options.week||options.query?'Tidak ada materi yang sesuai filter.':'Materi belum dirilis.')]));
+  const extra=$('extra-material');
+  extra.replaceChildren();
+  for(const key of ['recording','slides','ebook',...Object.keys(folders)]){
+    const items=rs.filter(r=>category(r)===key);
+    let grid=$('grid-'+key);
+    if(folders[key]){
+      if(!items.length && (week || query || key==='encyclopedia' || key==='extra'))continue;
+      const section=element('div','library-section'),heading=element('h3','',folders[key]);
+      section.id=key;
+      heading.append(element('span','count','('+items.length+')'));
+      grid=element('div','resource-grid');
+      section.append(heading,grid);extra.append(section);
+    }else set('count-'+key,'('+items.length+')');
+    grid.replaceChildren(...(items.length?items.map(materialCard):[element('p','empty',week||query?'Tidak ada materi yang sesuai filter.':'Materi belum dirilis.')]));
   }
 }
 function renderAssignment(){
@@ -71,5 +101,5 @@ $('booking-form').addEventListener('submit',event=>{
 $('batch-select').addEventListener('change',()=>renderBatch($('batch-select').value));
 $('search').addEventListener('input',renderResources);$('week-filter').addEventListener('change',renderResources);
 $('reset-filter').addEventListener('click',()=>{$('search').value='';$('week-filter').value='0';renderResources();});
-async function init(){try{catalog=await loadCatalog();renderCourse();renderBatch(batchFromUrl());}catch(err){$('load-error').hidden=false;set('load-error','Katalog kelas belum dapat dimuat. Silakan refresh atau hubungi admin.');$('weeks').replaceChildren(element('p','empty','Kurikulum tidak tersedia saat ini.'));for(const key of ['recording','slides','ebook','extra'])$('grid-'+key).replaceChildren(element('p','empty','Materi belum dapat dimuat.'));console.error(err);}}
+async function init(){try{catalog=await loadCatalog();renderCourse();renderBatch(batchFromUrl());}catch(err){$('load-error').hidden=false;set('load-error','Katalog kelas belum dapat dimuat. Silakan refresh atau hubungi admin.');$('weeks').replaceChildren(element('p','empty','Kurikulum tidak tersedia saat ini.'));for(const key of ['recording','slides','ebook'])$('grid-'+key).replaceChildren(element('p','empty','Materi belum dapat dimuat.'));console.error(err);}}
 init();
