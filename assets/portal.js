@@ -37,7 +37,7 @@ function renderWeeks(){
   }));
 }
 const folders={
-  'cheat-sheets':'Essential Cheat Sheets','trading-toolkit':'Trading Toolkit',
+  'cheat-sheets':'Cheat Sheets','trading-toolkit':'Trading Toolkit',
   'chart-exercises':'Chart Exercises','supplementary-books':'Supplementary Books',
   assessments:'Assessments',encyclopedia:'Encyclopedia',extra:'Materi lainnya'
 };
@@ -70,7 +70,7 @@ function renderResources(){
     const items=rs.filter(r=>category(r)===key);
     let grid=$('grid-'+key);
     if(folders[key]){
-      if(!items.length && (week || query || key==='encyclopedia' || key==='extra'))continue;
+      if(!items.length)continue;
       const section=element('div','library-section'),heading=element('h3','',folders[key]);
       section.id=key;
       heading.append(element('span','count','('+items.length+')'));
