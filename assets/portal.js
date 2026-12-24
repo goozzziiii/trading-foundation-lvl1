@@ -31,7 +31,7 @@ function renderWeeks(){
   set('module-count',weeks.filter(w=>w.type==='core').length+' CORE / '+weeks.filter(w=>w.type==='supporting').length+' SUPPORTING');
   $('weeks').replaceChildren(...weeks.map(w=>{
     const sess=getSession(batch,w.id),card=element('article','week-card'),head=element('div','row spread');
-    head.append(element('span','week-id','WEEK '+two(w.id)),status(SESSION_STATUS[sess.status],sess.status));card.append(head,element('h3','',w.title),element('div','subtitle',w.subtitle),element('div','muted',w.type.toUpperCase()+' · '+formatDate(sess.date)));
+    head.append(element('span','week-id','WEEK '+two(w.id)),status(SESSION_STATUS[sess.status],sess.status));const cover=element('div','module-cover');cover.setAttribute('aria-hidden','true');card.append(cover,head,element('h3','',w.title),element('div','subtitle',w.subtitle),element('div','muted',w.type.toUpperCase()+' · '+formatDate(sess.date)));
     const details=element('details');details.append(element('summary','','Rincian silabus'));const ul=element('ul');for(const topic of w.topics)ul.append(element('li','',topic));details.append(ul,element('p','','Target: '+w.target));card.append(details);
     return card;
   }));
