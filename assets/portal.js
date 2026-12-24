@@ -22,7 +22,7 @@ function renderBatch(id){
   $('progress-bar').style.width=pct+'%';$('progress-bar').parentElement.setAttribute('aria-valuenow',String(pct));set('progress-label',done+' dari '+weeks.length+' sesi kelas selesai');
   const next=weeks.find(w=>getSession(batch,w.id).status==='live')||weeks.find(w=>getSession(batch,w.id).status!=='completed');
   $('next-session').replaceChildren();
-  if(next){$('next-session').append(element('div','eyebrow','SESI BERIKUTNYA'),element('strong','','Week '+two(next.id)+' — '+next.title),element('p','muted',formatDate(getSession(batch,next.id).date)));}else $('next-session').append(element('p','muted','Seluruh sesi batch selesai.'));
+  if(next){$('next-session').append(element('div','eyebrow','CURRENT MODULE'),element('strong','','Week '+two(next.id)+' — '+next.title),element('p','muted',formatDate(getSession(batch,next.id).date)));}else $('next-session').append(element('strong','','Course completed — seluruh sesi batch selesai.'));
   $('announcement').hidden=!batch.announcement.trim();set('announcement',batch.announcement);
   renderWeeks();renderResources();renderAssignment();
 }
@@ -82,7 +82,7 @@ function renderResources(){
 }
 function renderAssignment(){
   const a=batch.assignment;set('assignment-title',a.title);set('assignment-description',a.description);const published=a.status==='published'&&safeUrl(a.url);
-  set('assignment-status',published?'TERSEDIA':'BELUM DIRILIS');$('assignment-status').className='status '+(published?'good':'neutral');
+  set('assignment-status',published?'TERSEDIA':'LOCKED · BELUM DIRILIS');$('assignment-status').className='status '+(published?'good':'neutral');
   $('assignment-link').hidden=!published;$('assignment-pending').hidden=!!published;
   if(published)$('assignment-link').href=safeUrl(a.url);else $('assignment-link').removeAttribute('href');
   set('booking-copy','Ajukan satu sesi review privat '+catalog.course.bookingMinutes+' menit. Jadwal dikonfirmasi admin berdasarkan ketersediaan mentor.');
