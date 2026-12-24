@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const element=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
 const status=(label,state)=>element('span','status '+(state==='completed'||state==='active'||state==='live'?'good':'neutral'),label);
 const set=(id,value)=>{$(id).textContent=value;};
-let catalog,batch;
+let catalog,batch,currentWeekId;
 const batchFromUrl=()=>new URL(location.href).searchParams.get('batch');
 function setBatchUrl(id){const u=new URL(location.href);u.searchParams.set('batch',id);history.replaceState(null,'',u);}
 function renderCourse(){
@@ -21,8 +21,9 @@ function renderBatch(id){
   const weeks=catalog.weeks.slice().sort((a,b)=>a.id-b.id),done=weeks.filter(w=>getSession(batch,w.id).status==='completed').length,pct=Math.round(done/weeks.length*100);
   $('progress-bar').style.width=pct+'%';$('progress-bar').parentElement.setAttribute('aria-valuenow',String(pct));set('progress-label',done+' dari '+weeks.length+' sesi kelas selesai');
   const next=weeks.find(w=>getSession(batch,w.id).status==='live')||weeks.find(w=>getSession(batch,w.id).status!=='completed');
+  currentWeekId=next?.id;
   $('next-session').replaceChildren();
-  if(next){$('next-session').append(element('div','eyebrow','CURRENT MODULE'),element('strong','','Week '+two(next.id)+' — '+next.title),element('p','muted',formatDate(getSession(batch,next.id).date)));}else $('next-session').append(element('strong','','Course completed — seluruh sesi batch selesai.'));
+  if(next){$('next-session').append(element('div','eyebrow','CURRENT MODULE'),element('strong','','Week '+two(next.id)+' — '+next.title),element('p','muted',formatDate(getSession(batch,next.id).date)));const upcoming=weeks.find(w=>w.id>next.id&&getSession(batch,w.id).status!=='completed');if(upcoming)$('next-session').append(element('p','up-next','UP NEXT · Week '+two(upcoming.id)+' — '+upcoming.title));}else $('next-session').append(element('strong','','Course completed — seluruh sesi batch selesai.'));
   $('announcement').hidden=!batch.announcement.trim();set('announcement',batch.announcement);
   renderWeeks();renderResources();renderAssignment();
 }
@@ -31,7 +32,7 @@ function renderWeeks(){
   set('module-count',weeks.filter(w=>w.type==='core').length+' CORE / '+weeks.filter(w=>w.type==='supporting').length+' SUPPORTING');
   $('weeks').replaceChildren(...weeks.map(w=>{
     const sess=getSession(batch,w.id),card=element('article','week-card'),head=element('div','row spread');
-    head.append(element('span','week-id','WEEK '+two(w.id)),status(SESSION_STATUS[sess.status],sess.status));const cover=element('div','module-cover');cover.setAttribute('aria-hidden','true');card.append(cover,head,element('h3','',w.title),element('div','subtitle',w.subtitle),element('div','muted',w.type.toUpperCase()+' · '+formatDate(sess.date)));
+    if(w.id===currentWeekId)card.classList.add('current-week');head.append(element('span','week-id','WEEK '+two(w.id)),status(w.id===currentWeekId?'CURRENT MODULE':SESSION_STATUS[sess.status],sess.status));const cover=element('div','module-cover');cover.setAttribute('aria-hidden','true');card.append(cover,head,element('h3','',w.title),element('div','subtitle',w.subtitle),element('div','muted',w.type.toUpperCase()+' · '+formatDate(sess.date)));
     const details=element('details');details.append(element('summary','','Rincian silabus'));const ul=element('ul');for(const topic of w.topics)ul.append(element('li','',topic));details.append(ul,element('p','','Target: '+w.target));card.append(details);
     return card;
   }));
