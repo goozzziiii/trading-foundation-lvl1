@@ -11,7 +11,7 @@ function renderCourse(){
   set('level',c.level.toUpperCase()+' / '+c.title.toUpperCase());$('course-title').replaceChildren(document.createTextNode(c.title),element('span','','.'));
   set('course-description',c.description);document.title=c.title+' | '+c.brand;
   $('contact').href='https://wa.me/'+c.adminWhatsApp;
-  $('batch-select').replaceChildren(...catalog.batches.map(b=>{const o=element('option','',b.name+' — '+BATCH_STATUS[b.status]);o.value=b.id;return o;}));$('batch-select').disabled=false;
+  $('batch-select').replaceChildren(...catalog.batches.map(b=>{const o=element('option','',b.name);o.value=b.id;return o;}));$('batch-select').disabled=false;
   $('week-filter').replaceChildren(new Option('Semua week','0'),...catalog.weeks.slice().sort((a,b)=>a.id-b.id).map(w=>new Option('Week '+two(w.id)+' — '+w.title,String(w.id))));
 }
 function renderBatch(id){
